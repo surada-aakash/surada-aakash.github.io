@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Onions (HS 070310) Export Plan: India to the United Kingdom</title>
+<meta name="description" content="Interactive export business model for India's exports of fresh or chilled onions and shallots (HS 070310), built on ITC Trade Map and Market Access Map data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA   the shipping tag on a 25 kg red mesh bag of Nashik onions: HS code, grade, live plan facts
+   COLOUR Deep Slate Navy band, Arctic Teal as the working accent, Shallot Plum for the pick and the risks,
+          Cool Mist for lines; a three-swatch strip (teal, plum, mist) is the one decorative motif
+   TYPE   Bricolage Grotesque for display, Hind for text (full ₹ support)
+   LAYOUT laptop: title + live bag tag side by side in a navy band, six step tabs, working panel;
+          a slim strip keeps the plan in view once the tag scrolls away; phone: stacked */
+:root{
+  --bg:#F7F9FA; --card:#FFFFFF; --ink:#1B2A4A; --navy:#1B2A4A; --mut:#56627A; --line:#DCE4E8;
+  --band:#1B2A4A; --teal:#2E6F73; --plum:#8C4A6B; --mist:#DCE4E8;
+  --tealbg:#E8F1F1; --plumbg:#F4EAEF; --muted:#9AA7B4;
+  --r1:#EEF3F5; --r2:#DCE4E8; --r3:#9CC0C2; --r4:#2E6F73; --r5:#1B2A4A;
+  --disp:"Bricolage Grotesque","Hind",system-ui,sans-serif;
+  --text:"Hind",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--text);overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--disp);line-height:1.08;letter-spacing:-.015em;margin:0;color:var(--navy)}
+h1{font-size:clamp(30px,4.6vw,48px);font-weight:800;text-wrap:balance;margin-bottom:16px;color:#fff}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;margin-bottom:6px}
+h3{font-size:20px;font-weight:600;margin-bottom:8px}
+p{margin:0 0 10px}
+a{color:inherit}
+.small{font-size:14px;color:var(--mut)}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* ---------- hero band ---------- */
+.top{background:var(--band);color:#fff}
+.top .small{color:inherit;opacity:.85}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.9;margin-bottom:10px;color:#BFD9DA}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{font-size:18px;max-width:34em}
+.hero p.byline{font-size:17px;margin:-4px 0 14px}
+.top button{border-color:#fff;background:transparent;color:#fff}
+.top button:hover{background:#fff;color:var(--band)}
+
+/* ---------- the bag tag (live summary) ---------- */
+.label{background:var(--card);color:var(--ink);border:3px solid var(--navy);border-radius:14px;padding:18px 20px;box-shadow:8px 8px 0 rgba(0,0,0,.3);position:relative}
+.label::before{content:"";position:absolute;top:16px;right:120px;width:14px;height:14px;border-radius:50%;border:3px solid var(--line);background:var(--bg)}
+.label .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:2px dashed var(--line);padding-bottom:12px;margin-bottom:12px}
+.label .brand{font-family:var(--disp);font-weight:800;font-size:25px;line-height:1.05;margin:2px 0 4px;color:var(--navy)}
+.shade{display:flex;gap:4px;margin-top:8px}
+.shade i{display:block;width:34px;height:12px;border-radius:3px}
+.shade i:nth-child(1){background:var(--teal)}.shade i:nth-child(2){background:var(--plum)}.shade i:nth-child(3){background:var(--mist)}
+.stamp{flex:none;width:92px;height:92px;border-radius:50%;border:3px solid var(--plum);color:var(--plum);display:grid;place-items:center;text-align:center;font:800 11.5px/1.15 var(--disp);transform:rotate(-12deg)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.kv span{display:block;font-size:13px;color:var(--mut)}
+.kv b{font-family:var(--disp);font-weight:600;font-size:21px;line-height:1.15;white-space:nowrap}
+.kv small{display:block;font-size:12px;color:var(--mut);line-height:1.25}
+.kv b.big{font-size:clamp(26px,3.6vw,32px);font-weight:800;color:var(--teal)}
+.kv b.bad,.bad{color:var(--plum)}
+.kv .meter{margin-top:6px;height:8px}
+
+/* ---------- slim sticky strip ---------- */
+.mini{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--navy);color:#fff;transform:translateY(-110%);transition:transform .2s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.mini.on{transform:none}
+.mini .wrap{display:flex;gap:6px 22px;align-items:center;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none;max-width:none}
+.mini .wrap::-webkit-scrollbar{display:none}
+.mini .wrap>div{flex:none;font-size:13px;line-height:1.2;color:#C9D3DC}
+.mini b{display:block;font-family:var(--disp);font-size:16px;color:#fff;white-space:nowrap}
+.mini .sw{display:flex;gap:3px}.mini .sw i{width:10px;height:22px;border-radius:2px;display:block}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.tabs a{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;background:var(--card)}
+.tabs a i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-size:14px;font-weight:700}
+.tabs a:hover{border-color:var(--navy)}
+.tabs a[aria-current=page]{border-color:var(--navy);background:var(--navy);color:#fff}
+.tabs a[aria-current=page] i{background:#fff;color:var(--navy)}
+.panel{display:none}.panel.on{display:block}
+.lede{max-width:52em}
+
+/* ---------- boxes ---------- */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box.teal{background:var(--tealbg);border-color:#C9DEDF}
+.box.plum{background:var(--plumbg);border-color:#E6D0DB}
+.box.dark{background:var(--navy);border-color:var(--navy);color:#fff}.box.dark h3{color:#fff}.box.dark .small{color:#C9D3DC}
+.mt{margin-top:20px}
+.huge{font-family:var(--disp);font-weight:800;font-size:clamp(34px,5.4vw,50px);line-height:1;color:var(--teal);margin:4px 0 8px}
+.huge.bad{color:var(--plum)}
+.out{font-family:var(--disp);font-weight:600;white-space:nowrap}
+.stat .v{font-family:var(--disp);font-weight:800;font-size:28px;line-height:1.1}
+.stat .l{font-size:14px;color:var(--mut)}
+
+/* code ladder */
+.ladder div{border-radius:10px;padding:10px 14px;margin-bottom:8px;background:var(--r1)}
+.ladder div:nth-child(2){margin-left:5%}.ladder div:nth-child(3){margin-left:10%;background:var(--tealbg)}.ladder div:nth-child(4){margin-left:15%;background:var(--navy);color:#fff}
+.ladder b{font-family:var(--disp);font-weight:800;font-size:20px;margin-right:8px}
+
+/* ---------- controls ---------- */
+button{font:600 16px var(--text);min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--navy);background:var(--card);color:var(--navy);cursor:pointer}
+button:hover,button.on,button[aria-pressed=true]{background:var(--navy);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.rw{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) minmax(4.6em,auto);gap:12px;align-items:center;margin:6px 0}
+.rw label{font-weight:600;line-height:1.2;font-size:15px}
+.rw output{font-family:var(--disp);font-weight:600;text-align:right;white-space:nowrap}
+.sub{font-size:13px;color:var(--mut);margin:-4px 0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--teal) 0 var(--p,50%),var(--line) var(--p,50%) 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--teal);margin-top:-7px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--teal)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.switch{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;font-size:15px;line-height:1.3;cursor:pointer}
+.switch input{width:22px;height:22px;accent-color:var(--plum);flex:none}
+select.mini-sel{font:700 15px var(--disp);color:var(--teal);border:2px solid var(--line);border-radius:8px;padding:4px 6px;background:#fff;min-height:36px}
+details.more{margin-top:20px}
+details.more>summary{cursor:pointer;font-weight:700;padding:10px 0}
+details.more>summary::marker{color:var(--teal)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:0 28px}
+.rules h4,.chk h4{grid-column:1/-1;margin:14px 0 2px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+
+/* ---------- tables ---------- */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.wrap,th.wrap{white-space:normal;text-align:left;min-width:16em}
+td.c,th.c{text-align:center}
+td.sc{text-align:center;font-weight:700;color:#fff;font-family:var(--disp);border:2px solid var(--card);min-width:44px}
+td.sc.lt{color:var(--ink)}
+tr.win td{background:var(--plumbg);font-weight:700}
+tr.win td.sc{font-weight:800}
+td.tot{text-align:center;font-family:var(--disp);font-weight:800;font-size:18px}
+tr.sum td{border-top:2px solid var(--navy);font-weight:700}
+.worst{background:var(--plumbg)}
+
+/* ---------- bars & meters ---------- */
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.meter s{display:block;height:100%;background:var(--teal);text-decoration:none;transition:width .25s}
+.meter s.hot{background:var(--plum)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;vertical-align:middle}
+.pill.good{background:var(--tealbg);color:var(--teal)}
+.pill.bad{background:var(--plumbg);color:var(--plum)}
+.pill.win{background:var(--plum);color:#fff}
+.chart{width:100%;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--text)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut);margin:2px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+.hb{display:grid;gap:8px;margin-top:6px}
+.hb .r{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:15px}
+.hb .r .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .t{position:relative;height:20px}
+.hb .f{position:absolute;top:0;bottom:0;background:var(--teal);border-radius:0 4px 4px 0;transition:width .25s,left .25s}
+.hb .f.neg{border-radius:4px 0 0 4px;background:var(--plum)}
+.hb .f.hi{background:var(--plum)}
+.hb .f.gr{background:var(--muted)}
+.hb .f:hover{filter:brightness(1.12)}
+.hb .z{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--navy)}
+.hb .v{text-align:right;font-family:var(--disp);font-weight:600;white-space:nowrap}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--navy);color:#fff;font-size:14px;line-height:1.4;padding:8px 10px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.22);max-width:270px;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}
+#tip b{font-family:var(--disp);font-size:16px}
+#tip .row{display:flex;align-items:center;gap:8px}
+#tip .row i{width:12px;height:3px;border-radius:2px;display:inline-block}
+
+/* ---------- access & checklist ---------- */
+.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:10px}
+.mk button{border-radius:12px;text-align:left;padding:10px 12px;line-height:1.2}
+.mk button small{display:block;font-weight:500;font-size:13px;opacity:.8;margin-top:2px}
+.ntm{list-style:none;margin:0;padding:0;counter-reset:n}
+.ntm li{position:relative;padding:0 0 12px 38px}
+.ntm li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.ntm li b{display:block}
+.ntm li .pill{margin-right:6px}
+.route{margin:6px 0 10px;padding-left:6px}
+.route div{position:relative;padding:0 0 14px 24px;border-left:2px dashed var(--muted)}
+.route div:last-child{border-left-color:transparent;padding-bottom:0}
+.route div::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--teal);border:2px solid #fff}
+.route div.mid::before{background:var(--plum)}
+.route div b{display:block}
+.chk label{display:flex;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer;line-height:1.3;padding:4px 0}
+.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+.risk li{padding-left:38px}
+.risk li::before{background:var(--plum)}
+
+.foot{border-top:1px solid var(--line)}
+@media(max-width:900px){.hero,.cols,.cols3{grid-template-columns:minmax(0,1fr)}.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .rw{grid-template-columns:minmax(0,1fr) auto}.rw label{grid-column:1/-1;margin-top:6px}.rw input{grid-column:1}.rw output{grid-column:2}
+  table{font-size:14px}th,td{padding:6px 6px}.kv b{font-size:18px}.stamp{width:72px;height:72px;font-size:9.5px}
+  .label{padding:14px;box-shadow:5px 5px 0 rgba(0,0,0,.3)}.label::before{display:none}
+  .hb .r{grid-template-columns:6.2em minmax(0,1fr) 4.6em;font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){.label{transition:transform .25s}.label.pop{transform:rotate(-.6deg) scale(1.01)}}
+@media print{.mini,.tabs,button{display:none}.panel{display:block}}
+</style>
+</head>
+<body>
+
+<div class="mini" id="mini" aria-hidden="true">
+  <div class="wrap">
+    <div class="sw"><i style="background:var(--teal)"></i><i style="background:var(--plum)"></i><i style="background:var(--mist)"></i></div>
+    <div>Chosen market<b id="mMkt"></b></div>
+    <div>Year 1 volume<b id="mVol"></b></div>
+    <div>Revenue<b id="mRev"></b></div>
+    <div>Profit (base)<b id="mProf"></b></div>
+    <div>Break-even<b id="mBe"></b></div>
+    <div>Worst case<b id="mWorst"></b></div>
+    <div>Readiness<b id="mReady"></b></div>
+  </div>
+</div>
+
+<header class="band top">
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">Trade Analytics · Export business model</p>
+      <h1>Nashik red onions, India to <span id="hdrMarket">the United Kingdom</span></h1>
+      <p class="byline"><b>Aakash Surada</b> · DM271001 · Section 1</p>
+      <p>Six steps, one live plan for HS 070310. Move any input below and the bag tag recalculates.</p>
+      <p class="small">Market data: ITC Trade Map (HS 070310, 2016–2025) and ITC Market Access Map. Costs, prices, FX, volumes and sea-route times are base-case assumptions.</p>
+      <div class="btns"><button type="button" data-reset>Reset to base case</button></div>
+    </div>
+    <div class="label" id="label" aria-live="polite" aria-label="Live plan summary">
+      <div class="hd">
+        <div>
+          <div class="small">Export plan · Year 1 · 25 kg red mesh bags</div>
+          <div class="brand">Graded red onions, 45–60 mm</div>
+          <div class="small">HS 0703.10 · cured Nashik red · 40 bags = 1 MT</div>
+          <div class="shade" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="stamp" aria-hidden="true">PRODUCE<br>OF INDIA<br>HS 070310</div>
+      </div>
+      <div class="grid2">
+        <div class="kv"><span>Chosen market</span><b id="lMkt"></b><small id="lMktS"></small></div>
+        <div class="kv"><span>Edge (RCA · world rank)</span><b>5.36 · #3</b><small>India's 2025 exports $403.4m</small></div>
+        <div class="kv"><span>Year 1 volume</span><b id="lVol"></b><small id="lVolS"></small></div>
+        <div class="kv"><span>Export revenue</span><b id="lRev"></b><small id="lRevS"></small></div>
+        <div class="kv"><span>Profit (base case)</span><b class="big" id="lProf"></b><small id="lProfS"></small></div>
+        <div class="kv"><span>Break-even volume</span><b id="lBe"></b><small id="lBeS"></small></div>
+        <div class="kv"><span>Worst-case profit</span><b id="lWorst"></b><small id="lWorstS"></small></div>
+        <div class="kv"><span>Export readiness</span><b id="lReady"></b><div class="meter" aria-hidden="true"><s id="lReadyBar"></s></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="band"><div class="wrap">
+  <nav class="tabs" aria-label="Six steps">
+    <a href="#product" data-t="product"><i>1</i>Product &amp; code</a>
+    <a href="#edge" data-t="edge"><i>2</i>Prove the edge</a>
+    <a href="#markets" data-t="markets"><i>3</i>Pick the market</a>
+    <a href="#volume" data-t="volume"><i>4</i>How much</a>
+    <a href="#money" data-t="money"><i>5</i>Money &amp; risk</a>
+    <a href="#access" data-t="access"><i>6</i>Can we get in?</a>
+  </nav>
+
+  <!-- ================= STEP 1 ================= -->
+  <section class="panel" id="p-product">
+    <h2>Step 1 · Product and code</h2>
+    <p class="lede">One HS code, one graded product, one bag size.</p>
+    <div class="cols">
+      <div class="ladder">
+        <div><b>07</b>Edible vegetables and certain roots and tubers · chapter</div>
+        <div><b>0703</b>Onions, shallots, garlic, leeks and other alliaceous vegetables, fresh or chilled · heading</div>
+        <div><b>0703.10</b>Onions and shallots · the six-digit code, the same in every country (Trade Map, MacMap)</div>
+        <div><b>0703.10.19.00</b>The UK's national line: Onions, Other (not sets) · the line used for MacMap tariffs</div>
+      </div>
+      <div class="box teal">
+        <h3>What exactly are we selling?</h3>
+        <p>Cured Nashik red onions, graded to 45–60 mm: a sorted, export-grade product, not bulk mandi stock.</p>
+        <p>Packed in 25 kg ventilated red leno mesh bags. 40 bags make 1 MT, and 28 MT fills one 40 ft high-cube reefer. Base price <span class="out" id="s1fob">$620/MT FOB</span>, well above India's $269/MT average.</p>
+        <p class="small">Trade Map label: fresh or chilled onions and shallots. Shipped FOB Nhava Sheva or Mundra.</p>
+      </div>
+    </div>
+    <div class="cols4 mt">
+      <div class="box stat"><div class="v">$403.4m</div><div class="l">India's exports, 2025</div></div>
+      <div class="box stat"><div class="v">9.9%</div><div class="l">of $4,075.7m world exports</div></div>
+      <div class="box stat"><div class="v">#3</div><div class="l">exporter, after the Netherlands and China</div></div>
+      <div class="box stat"><div class="v">1.50m t</div><div class="l">shipped by India in 2025</div></div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 2 ================= -->
+  <section class="panel" id="p-edge">
+    <h2>Step 2 · Prove the edge</h2>
+    <p class="lede">India specialises heavily in onions (RCA 5.36), but sells at 41% below the world average price. That gap is our opening for a graded product.</p>
+    <div class="cols">
+      <div class="box">
+        <h3>Revealed comparative advantage</h3>
+        <p>RCA = (403,432 ÷ 446,551,641) ÷ (4,075,727 ÷ 24,166,440,024) = <span class="out">5.36</span> → strong</p>
+        <div class="legend"><span><i style="background:var(--teal)"></i>India</span><span><i style="background:var(--muted)"></i>Rivals, named at the line end</span></div>
+        <div class="chart" id="rcaChart" role="img" aria-label="RCA from 2016 to 2025. India ends at 5.36, the Netherlands 8.33, Mexico 3.07, China 0.72."></div>
+        <details class="more" style="margin-top:6px"><summary class="small">Show the RCA table</summary><div class="scroll" id="rcaTable"></div></details>
+      </div>
+      <div class="box teal">
+        <h3>The price gap</h3>
+        <p>India's 2025 export price: $403,432k ÷ 1,498,874 t = <span class="out">$269/t</span>. World average: <b>$457/t</b>.</p>
+        <div class="huge bad">−41%</div>
+        <p id="s2gap">India sells well below the world average, under China ($339/t). Our $620/t graded onions sit level with Mexico.</p>
+        <div class="hb" id="uvChart" role="img" aria-label="2025 export prices: Mexico 620, Netherlands 529, world 457, China 339, India 269 dollars per tonne."></div>
+        <p class="small" style="margin-top:10px">World average = value ÷ tonnes for the 107 exporters reporting in tonnes (99.99% of world value); Trade Map gives no world tonnage.</p>
+      </div>
+    </div>
+    <div class="box scroll mt">
+      <h3>Rivals and export similarity (ESI)</h3>
+      <table>
+        <tr><th>Rival</th><th>Exports 2025</th><th>World share</th><th>Price $/t</th><th>RCA</th><th>ESI vs India</th><th class="wrap">What it means for us</th></tr>
+        <tr><td><b>Netherlands</b></td><td>$1,036.6m</td><td>25.4%</td><td>529</td><td>8.33</td><td>35.4</td><td class="wrap">The leader, at twice India's price. It pays 0% into the UK, where India pays 4.5%.</td></tr>
+        <tr><td><b>China</b></td><td>$457.0m</td><td>11.2%</td><td>339</td><td>0.72</td><td>34.7</td><td class="wrap">Closest on price. RCA below 1: big in tonnes, but a sideline in China's exports.</td></tr>
+        <tr><td><b>Mexico</b></td><td>$344.4m</td><td>8.4%</td><td>620</td><td>3.07</td><td>20.8</td><td class="wrap">Highest price and least overlap with India. Our $620/t target matches its average.</td></tr>
+      </table>
+      <p class="small" style="margin-top:8px">ESI (Finger–Kreinin) = Σ min(share of product k in India's exports, share in the rival's exports) × 100, across every HS6 line, 2025. 0 = no overlap, 100 = identical baskets.</p>
+    </div>
+  </section>
+
+  <!-- ================= STEP 3 ================= -->
+  <section class="panel" id="p-markets">
+    <h2>Step 3 · Pick the market</h2>
+    <p class="lede">Size, growth and price come from Trade Map; access from MacMap tariffs, rules and remedies; route risk from transit time, shelf life and chokepoints. Your weights decide the winner.</p>
+    <div class="btns" role="group" aria-label="Weight presets">
+      <button type="button" data-preset="base">Base case</button>
+      <button type="button" data-preset="risk">Risk-averse</button>
+      <button type="button" data-preset="size">Size-seeker</button>
+    </div>
+    <div class="cols">
+      <div class="box"><h3>Your weights</h3><p class="sub" id="wNote">Rescaled to add up to 100%.</p>
+        <div class="rw"><label for="w-size">Size (2025 imports)</label><input id="w-size" type="range" min="0" max="60" step="1" data-k="w.size"><output data-o="w.size"></output></div>
+        <div class="rw"><label for="w-growth">Growth (2020–25)</label><input id="w-growth" type="range" min="0" max="60" step="1" data-k="w.growth"><output data-o="w.growth"></output></div>
+        <div class="rw"><label for="w-price">Price (import $/kg)</label><input id="w-price" type="range" min="0" max="60" step="1" data-k="w.price"><output data-o="w.price"></output></div>
+        <div class="rw"><label for="w-access">Access (MacMap)</label><input id="w-access" type="range" min="0" max="60" step="1" data-k="w.access"><output data-o="w.access"></output></div>
+        <div class="rw"><label for="w-route">Route risk</label><input id="w-route" type="range" min="0" max="60" step="1" data-k="w.route"><output data-o="w.route"></output></div>
+        <label class="switch" style="margin-top:6px"><input type="checkbox" data-k="ukCaution">Take 1 Access point off the UK: MacMap has no UK import-rule data</label>
+      </div>
+      <div class="box"><h3 id="winTitle"></h3><div class="hb" id="scoreChart" role="img" aria-label="Weighted score by market"></div>
+        <p id="winWhy" style="margin-top:12px"></p>
+        <h3 style="margin-top:14px;font-size:17px">Robustness check</h3><div class="scroll"><table id="robTable"></table></div>
+        <p class="small" id="robNote" style="margin-top:8px"></p></div>
+    </div>
+    <div class="box scroll mt"><h3>Five-market shortlist (Trade Map, 2025)</h3><table id="mktTable"></table>
+      <p class="small" style="margin-top:8px">Growth = annual rate 2020→2025. Import price = 2025 value ÷ tonnage. India's share = India's exports ÷ the market's imports. *Sri Lanka's 2025 tonnage is an ITC estimate (114,339 t, under half the 263,178 t India reports shipping there), so its price is likely overstated.</p></div>
+    <details class="more"><summary>Scoring rules and Access / Route scores (adjustable)</summary><div class="box"><div class="rules">
+      <div>
+        <h4>Bands, 1 to 5</h4>
+        <p><b>Size</b> (2025 imports): &lt;$60m = 1 · $60–120m = 2 · $120–200m = 3 · $200–275m = 4 · &gt;$275m = 5</p>
+        <p><b>Growth</b> (2020–25): &lt;0% = 1 · 0–3% = 2 · 3–7% = 3 · 7–11% = 4 · &gt;11% = 5</p>
+        <p><b>Price</b> (import $/kg): &lt;0.45 = 1 · 0.45–0.65 = 2 · 0.65–0.80 = 3 · 0.80–0.95 = 4 · ≥0.95 = 5</p>
+        <p><b>Access</b>: start at 5. India's tariff 0% = no cut, above 0–10% = −1, above 10% = −2. SPS rule count under 25 = no cut, 25–40 = −1, above 40 = −2. Any trade remedy or ban = −2. Minimum 1.</p>
+        <p><b>Route</b>: 20+ day Red Sea / Cape lanes = 2 · short Asian and Indian Ocean lanes = 4–5.</p>
+      </div>
+      <div><h4>Access and Route scores by market</h4><div class="scroll"><table id="arTable"></table></div></div>
+    </div></div></details>
+  </section>
+
+  <!-- ================= STEP 4 ================= -->
+  <section class="panel" id="p-volume">
+    <h2>Step 4 · How much in Year 1?</h2>
+    <p class="lede" id="s4answer"></p>
+    <div class="cols">
+      <div class="box teal">
+        <h3>Bottom-up: what can we ship?</h3>
+        <div class="btns" role="group" aria-label="Plan by week or by month">
+          <button type="button" data-mode="week">By week</button><button type="button" data-mode="month">By month</button>
+        </div>
+        <div id="ctl-week">
+          <div class="rw"><label for="perWeek">MT per week</label><input id="perWeek" type="range" min="7" max="84" step="1" data-k="perWeek"><output data-o="perWeek"></output></div>
+          <div class="rw"><label for="weeks">Operating weeks</label><input id="weeks" type="range" min="20" max="52" step="1" data-k="weeks"><output data-o="weeks"></output></div>
+        </div>
+        <div id="ctl-month" hidden>
+          <div class="rw"><label for="perMonth">MT per month</label><input id="perMonth" type="range" min="28" max="336" step="4" data-k="perMonth"><output data-o="perMonth"></output></div>
+          <div class="rw"><label for="months">Operating months</label><input id="months" type="range" min="5" max="12" step="1" data-k="months"><output data-o="months"></output></div>
+        </div>
+        <div class="rw"><label for="fob">FOB price ($ per MT)</label><input id="fob" type="range" min="300" max="1000" step="5" data-k="fob"><output data-o="fob"></output></div>
+        <p id="volSum" style="margin-top:8px"></p>
+        <div class="huge" id="b4Rev"></div>
+        <p class="small" id="b4RevL"></p>
+      </div>
+      <div class="box">
+        <h3>Top-down: is that realistic?</h3>
+        <div class="btns" id="realMk" role="group" aria-label="Compare against market"></div>
+        <div id="tdBlock"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STEP 5 ================= -->
+  <section class="panel" id="p-money">
+    <h2>Step 5 · Money and risk</h2>
+    <p class="lede" id="s5answer"></p>
+    <div class="cols">
+      <div class="box">
+        <h3>Cost of one MT (₹)</h3>
+        <div class="rw"><label for="vc-proc">Mandi procurement &amp; sorting loss</label><input id="vc-proc" type="range" min="15000" max="45000" step="500" data-k="vc.proc"><output data-o="vc.proc"></output></div>
+        <div class="rw"><label for="vc-grade">Grading, curing &amp; packhouse labour</label><input id="vc-grade" type="range" min="2000" max="8000" step="250" data-k="vc.grade"><output data-o="vc.grade"></output></div>
+        <div class="rw"><label for="vc-pack">Export packaging (40 mesh bags)</label><input id="vc-pack" type="range" min="1000" max="5000" step="100" data-k="vc.pack"><output data-o="vc.pack"></output></div>
+        <div class="rw"><label for="vc-phyto">Phyto certificate, testing &amp; CHA</label><input id="vc-phyto" type="range" min="1000" max="4000" step="100" data-k="vc.phyto"><output data-o="vc.phyto"></output></div>
+        <div class="rw"><label for="vc-logi">Inland reefer, port THC &amp; FX buffer</label><input id="vc-logi" type="range" min="3000" max="12000" step="250" data-k="vc.logi"><output data-o="vc.logi"></output></div>
+        <h3 style="margin-top:12px;font-size:17px">FX and fixed costs</h3>
+        <div class="rw"><label for="fx">FX rate (₹ per $)</label><input id="fx" type="range" min="80" max="100" step="0.5" data-k="fx"><output data-o="fx"></output></div>
+        <div class="rw"><label for="fixed">Fixed costs per year</label><input id="fixed" type="range" min="10" max="60" step="1" data-k="fixedLakh"><output data-o="fixedLakh"></output></div>
+      </div>
+      <div class="box teal">
+        <h3>Margin and break-even</h3>
+        <div id="ueBlock"></div>
+        <div id="beBlock"></div>
+      </div>
+    </div>
+    <div class="box scroll mt"><h3>Stress test</h3>
+      <label class="switch"><input type="checkbox" data-k="s2.carry">Rejected tonnes in the phyto case still carry their full cost (we bought, packed and shipped them)</label>
+      <table id="stressTable"></table>
+      <h3 style="margin-top:16px;font-size:17px">Net profit by case</h3>
+      <div class="hb" id="profitChart" role="img" aria-label="Net profit by scenario"></div>
+      <p id="stressNote" style="margin-top:12px"></p></div>
+    <details class="more"><summary>Stress-test settings (adjustable)</summary><div class="box"><div class="rules">
+      <div><h4>Case 1 · Mandi price spike &amp; reefer freight shock</h4>
+        <div class="rw"><label for="s1d">Volume drop</label><input id="s1d" type="range" min="0" max="50" step="1" data-k="s1.drop"><output data-o="s1.drop"></output></div>
+        <div class="rw"><label for="s1a">Extra cost per MT</label><input id="s1a" type="range" min="0" max="20000" step="500" data-k="s1.add"><output data-o="s1.add"></output></div></div>
+      <div><h4>Case 2 · Phytosanitary hold / transit spoilage claim</h4>
+        <div class="rw"><label for="s2d">Paid volume drop</label><input id="s2d" type="range" min="0" max="50" step="1" data-k="s2.drop"><output data-o="s2.drop"></output></div>
+        <div class="rw"><label for="s2a">Extra cost per MT</label><input id="s2a" type="range" min="0" max="15000" step="500" data-k="s2.add"><output data-o="s2.add"></output></div></div>
+    </div></div></details>
+  </section>
+
+  <!-- ================= STEP 6 ================= -->
+  <section class="panel" id="p-access">
+    <h2>Step 6 · Can we get in?</h2>
+    <p class="lede">Pick a market to see its MacMap tariffs (tariff year 2026), trade remedies and non-tariff measures (NTMs). ★ marks the chosen market. Then tick what you have ready.</p>
+    <div class="mk" id="mkBtns"></div>
+    <div id="accessBlock" class="mt"></div>
+    <div class="cols mt">
+      <div class="box chk">
+        <h3>Export readiness checklist</h3>
+        <div id="checklist">
+          <h4>Registration</h4>
+          <label><input type="checkbox" data-check>IEC active and APEDA registration (RCMC) renewed</label>
+          <label><input type="checkbox" data-check>Packhouse and ventilated storage lease signed</label>
+          <h4>Supply &amp; product</h4>
+          <label><input type="checkbox" data-check>Nashik supply contracts cover 28 MT a week</label>
+          <label><input type="checkbox" data-check>Grading line set to 45–60 mm; curing protocol written</label>
+          <label><input type="checkbox" data-check>Pesticide residue test plan agreed with a NABL lab</label>
+          <h4>Compliance</h4>
+          <label><input type="checkbox" data-check>Phytosanitary certificate route agreed with the plant quarantine office</label>
+          <label><input type="checkbox" data-check>Bag marking spec signed off by the buyer (origin, size grade, packer, net weight)</label>
+          <h4>Commercial &amp; logistics</h4>
+          <label><input type="checkbox" data-check>Importer of record confirmed; payment by LC or advance</label>
+          <label><input type="checkbox" data-check>Reefer slots and controlled-atmosphere settings booked with the line</label>
+          <label><input type="checkbox" data-check>Marine insurance covers rejection and spoilage</label>
+          <label><input type="checkbox" data-check>USD receipts hedged for Year 1</label>
+          <label><input type="checkbox" data-check>Backup buyer lined up in the backup market</label>
+        </div>
+        <p style="margin-top:12px">Ready: <span class="out" id="readyTxt"></span></p>
+        <div class="meter" role="progressbar" aria-label="Export readiness" aria-valuemin="0" aria-valuemax="100" id="readyWrap"><s id="readyBar"></s></div>
+        <div class="btns" style="margin-top:12px"><button type="button" id="clearCheck">Clear checklist</button></div>
+      </div>
+      <div class="box plum">
+        <h3>Key risks and the backup plan</h3>
+        <ol class="ntm risk" id="risks"></ol>
+      </div>
+    </div>
+  </section>
+</div></main>
+
+<footer class="band foot"><div class="wrap small">Built for Trade Analytics, Session 8. Sources: ITC Trade Map (HS 070310 exporters and importers 2016–2025, values and quantities; India's exports by market; HS6 export baskets of India, the Netherlands, China and Mexico; world exports of all products). ITC Market Access Map (2026 applied tariffs, trade remedies, NTMs; NTM data years vary by market; no UK NTM data available). Growth rates are point-to-point 2020→2025. India's shares use India's reported exports over the partner's reported imports. Check every rate in MacMap before quoting a buyer.</div></footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- DATA (audited ITC Trade Map and MacMap files) ---------- */
+var YEARS=[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+var RCA={
+  India:[6.84,7.68,6.94,4.94,5.52,6.34,6.44,6.56,4.53,5.36],
+  Netherlands:[6.15,5.43,6.18,5.99,6.49,6.23,6.17,7.22,6.73,8.33],
+  Mexico:[5.60,4.86,4.98,3.30,4.20,4.70,4.17,3.25,3.41,3.07],
+  China:[1.01,1.20,1.09,1.05,0.84,0.72,0.87,0.84,0.76,0.72]
+};
+var UV=[{n:"Mexico",v:620.3,c:""},{n:"Netherlands",v:528.5,c:""},{n:"World avg",v:457.0,c:"gr"},{n:"China",v:338.8,c:""},{n:"India",v:269.2,c:"hi"}];
+var INDIA_UV=269.2, WORLD_UV=457.0;
+var ORDER=["UK","DE","MY","LK","VN"];
+var MK={
+  UK:{name:"United Kingdom",the:"the United Kingdom",short:"UK",imp:309.562,impT:382227,cagr:10.36,uv:0.8099,indM:3.117,indT:7787,share:1.01,indUv:0.400,
+    legs:[["Nhava Sheva / Mundra","Load 40 ft reefer FCL, pre-cooled"],["Red Sea and Suez Canal","19–25 days in all; via the Cape of Good Hope 32–37 days when Red Sea traffic diverts, with war-risk surcharges","mid"],["Felixstowe / London Gateway","Route risk: high (score 2)"]],
+    ntl:"0703.10.19.00 · Onions: Other",mfn:"8%",ind:{rate:"4.5%",regime:"DCTS Standard Preferences"},
+    rivals:[{n:"Netherlands",rate:"0%",regime:"EU preferential tariff"},{n:"China",rate:"8%",regime:"MFN"}],
+    ntm:null,
+    top3:[
+      {k:"SPS",t:"Phytosanitary certificate per consignment",d:"Keep plant-quarantine inspection and fumigation records for entry checks."},
+      {k:"TBT",t:"Bag marking and labelling",d:"Origin, size grade, packer ID and net weight on every 25 kg bag, signed off by the UK buyer."},
+      {k:"Conformity",t:"Residue test report and importer of record",d:"NABL pesticide-residue report with each lot; a named UK importer handles customs entry."}
+    ],tnote:"India pays 4.5 points more than the Netherlands and 3.5 points less than China."},
+  DE:{name:"Germany",the:"Germany",short:"Germany",imp:259.726,impT:252310,cagr:6.82,uv:1.0294,indM:0.158,indT:137,share:0.06,indUv:1.153,
+    legs:[["Nhava Sheva / Mundra","Load 40 ft reefer FCL"],["Red Sea and Suez Canal","20–25 days; 33+ days via the Cape of Good Hope with Red Sea rerouting and surcharges","mid"],["Hamburg / Rotterdam","Route risk: high (score 2)"]],
+    ntl:"0703.10.19.00 · Onions, fresh or chilled (excl. sets)",mfn:"9.6%",ind:{rate:"6.1%",regime:"GSP preferential tariff"},
+    rivals:null,ntm:{total:48,year:2026,ch:{A:33,B:13,E:2}},
+    top3:[
+      {k:"SPS",t:"A120 · Geographical restrictions on eligibility (1)",d:"Only listed origins may ship. Also A130 systems approach (1) and A150 importer authorisation (3)."},
+      {k:"TBT",t:"B310 · Labelling requirements (9)",d:"The largest rule group; plus A310 food-safety labelling (4)."},
+      {k:"Licensing",t:"E100 + E125 · Non-automatic import licensing (2)",d:"Licences, including for public-health reasons. Plus A830 certification (4) and A840 inspection (3)."}
+    ],tnote:"Rival tariffs were not downloaded for Germany."},
+  MY:{name:"Malaysia",the:"Malaysia",short:"Malaysia",imp:221.935,impT:629350,cagr:0.99,uv:0.3526,indM:96.889,indT:316228,share:43.66,indUv:0.306,
+    legs:[["Nhava Sheva / Mundra","Load 40 ft reefer FCL"],["Indian Ocean, northern Malacca entry","6–10 days; frequent sailings; no Red Sea or Hormuz exposure","mid"],["Port Klang / Penang","Route risk: low (score 5)"]],
+    ntl:"0703.10.19.00 · Onions: Other",mfn:"0%",ind:{rate:"0%",regime:"MFN; no preference needed"},
+    rivals:[{n:"China",rate:"0%",regime:"MFN"},{n:"Netherlands",rate:"0%",regime:"MFN"}],
+    ntm:{total:32,year:2018,ch:{A:21,B:10,C:1}},
+    top3:[
+      {k:"SPS",t:"A140 · SPS import authorisation (2)",d:"A permit from a government agency before each shipment lands."},
+      {k:"TBT",t:"B310 · Labelling requirements (5)",d:"Plus A310 food-safety labelling (6) and A330 packaging (4)."},
+      {k:"Conformity",t:"A830 · Certification requirement (3)",d:"Plus A840 inspection (2) and C300 designated port of entry (1)."}
+    ],tnote:"All three exporters enter duty-free, so tariffs give no one an edge."},
+  LK:{name:"Sri Lanka",the:"Sri Lanka",short:"Sri Lanka",imp:91.26,impT:114339,cagr:-3.96,uv:0.7982,indM:70.584,indT:263178,share:77.34,indUv:0.268,
+    legs:[["Nhava Sheva / Mundra","Load 40 ft reefer FCL"],["Arabian Sea, direct","3–5 days; no canal or strait; occasional Colombo berth congestion","mid"],["Colombo","Route risk: very low (score 5)"]],
+    ntl:"0703.10.10 · Red onions",mfn:"Rs 30/kg (21.82% AVE)",ind:{rate:"21.82%",regime:"MFN; no preferential rate listed"},
+    rivals:null,ntm:{total:30,year:2016,ch:{A:19,B:11}},
+    top3:[
+      {k:"SPS",t:"A140 · Special SPS authorisation (1)",d:"Plus A150 importer registration (1)."},
+      {k:"TBT",t:"A310 + B310 · Labelling (12)",d:"Food-safety labelling (7) and general labelling (5)."},
+      {k:"Licensing",t:"B150 + B140 · Importer registration and authorisation (3)",d:"Importers must be registered and authorised for TBT reasons."}
+    ],tnote:"A specific duty of Rs 30/kg works out to about 21.8% of value."},
+  VN:{name:"Viet Nam",the:"Viet Nam",short:"Viet Nam",imp:53.104,impT:66534,cagr:13.24,uv:0.7982,indM:11.948,indT:55040,share:22.50,indUv:0.217,
+    legs:[["Nhava Sheva / Mundra","Load 40 ft reefer FCL"],["Strait of Malacca","10–16 days; 12–20 days if transshipped; no Middle East chokepoint","mid"],["Ho Chi Minh City (Cat Lai)","Route risk: low (score 4)"]],
+    ntl:"0703.10.19.00 · Onions: Other",mfn:"15%",ind:{rate:"0%",regime:"Preferential tariff for India"},
+    rivals:null,ntm:{total:67,all:2,year:2025,ch:{A:48,B:14,C:2,E:1,H:2}},
+    top3:[
+      {k:"SPS",t:"A120 · Geographical restrictions on eligibility (1)",d:"A positive list of approved origins. Plus A860 quarantine (2) and A890 SPS conformity (7)."},
+      {k:"TBT",t:"B310 + A310 · Labelling (11)",d:"General labelling (6) and food-safety labelling (5)."},
+      {k:"Licensing",t:"E100 · Non-automatic import licensing (1)",d:"Plus A830 certification (8) and C100 pre-shipment inspection (2)."}
+    ],tnote:"India's preference removes the full 15% MFN duty."}
+};
+var PRESETS={base:{size:20,growth:20,price:25,access:20,route:15},risk:{size:15,growth:15,price:20,access:25,route:25},size:{size:45,growth:15,price:15,access:15,route:10}};
+var PRESET_NAMES={base:"Base case",risk:"Risk-averse",size:"Size-seeker"};
+var BASE={
+  mode:"week",perWeek:28,weeks:44,perMonth:112,months:11,fob:620,
+  vc:{proc:27500,grade:4500,pack:2500,phyto:2000,logi:6500},fx:93,fixedLakh:28,
+  w:{size:20,growth:20,price:25,access:20,route:15},
+  access:{UK:4,DE:3,MY:5,LK:3,VN:3},route:{UK:2,DE:2,MY:5,LK:5,VN:4},ukCaution:false,
+  s1:{drop:20,add:7500},s2:{drop:25,add:3500,carry:true},
+  realMk:"auto",macMk:"auto"
+};
+var S=JSON.parse(JSON.stringify(BASE));
+
+/* ---------- helpers ---------- */
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function getP(o,p){return p.split(".").reduce(function(a,k){return a[k]},o)}
+function setP(o,p,v){var ks=p.split("."),last=ks.pop();ks.reduce(function(a,k){return a[k]},o)[last]=v}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var MINUS="−";
+function n0(x){return Math.round(x).toLocaleString("en-US")}
+function nIN(x){return Math.round(x).toLocaleString("en-IN")}
+function nf(x,d){return Number(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function inr(x){var s=x<0?MINUS:"",a=Math.abs(x);if(a>=1e7)return s+"₹"+(a/1e7).toFixed(2)+" cr";if(a>=1e5)return s+"₹"+(a/1e5).toFixed(1)+" lakh";return s+"₹"+nIN(a)}
+function usd(x){var s=x<0?MINUS:"",a=Math.abs(x);if(a>=1e6)return s+"$"+(a/1e6).toFixed(2)+"m";if(a>=1e4)return s+"$"+nf(a/1e3,0)+"k";return s+"$"+n0(a)}
+function pct(x,d){return (x<0?MINUS:"")+Math.abs(x).toFixed(d==null?1:d)+"%"}
+
+/* ---------- scoring ---------- */
+function bandSize(m){return m<60?1:m<120?2:m<200?3:m<275?4:5}
+function bandGrowth(g){return g<0?1:g<3?2:g<7?3:g<11?4:5}
+function bandPrice(p){return p<0.45?1:p<0.65?2:p<0.80?3:p<0.95?4:5}
+function accessEff(c,st){var a=st.access[c];if(c==="UK"&&st.ukCaution)a=Math.max(1,a-1);return a}
+function scores(st,w){
+  w=w||st.w;var tot=w.size+w.growth+w.price+w.access+w.route;if(tot<=0)tot=1;
+  return ORDER.map(function(c){var m=MK[c],s={c:c,S:bandSize(m.imp),G:bandGrowth(m.cagr),P:bandPrice(m.uv),A:accessEff(c,st),R:st.route[c]};
+    s.score=(w.size*s.S+w.growth*s.G+w.price*s.P+w.access*s.A+w.route*s.R)/tot;return s});
+}
+function ranked(a){return a.slice().sort(function(x,y){return y.score-x.score||ORDER.indexOf(x.c)-ORDER.indexOf(y.c)})}
+
+/* ---------- economics ---------- */
+function econ(st){
+  var vol=st.mode==="week"?st.perWeek*st.weeks:st.perMonth*st.months;
+  var fobINR=st.fob*st.fx, vc=st.vc.proc+st.vc.grade+st.vc.pack+st.vc.phyto+st.vc.logi, fixed=st.fixedLakh*1e5, cm=fobINR-vc;
+  var base={vol:vol,paid:vol,rev:vol*fobINR,vcm:vc,cm:cm,contrib:vol*cm,fixed:fixed};base.np=base.contrib-fixed;
+  var v1=vol*(1-st.s1.drop/100),vc1=vc+st.s1.add;
+  var c1={vol:v1,paid:v1,rev:v1*fobINR,vcm:vc1,cm:fobINR-vc1,contrib:v1*(fobINR-vc1),fixed:fixed};c1.np=c1.contrib-fixed;
+  var v2=vol*(1-st.s2.drop/100),vc2=vc+st.s2.add,costT=st.s2.carry?vol:v2;
+  var c2={vol:vol,paid:v2,rev:v2*fobINR,vcm:vc2,cm:fobINR-vc2,contrib:v2*fobINR-costT*vc2,fixed:fixed};c2.cmEff=c2.contrib/v2;c2.np=c2.contrib-fixed;
+  return {vol:vol,fobINR:fobINR,vc:vc,cm:cm,fixed:fixed,be:cm>0?fixed/cm:Infinity,base:base,c1:c1,c2:c2,revUSD:vol*st.fob,revINR:vol*fobINR,fcl:vol/28};
+}
+
+/* ---------- tooltip ---------- */
+var tip=$("#tip");
+function placeTip(x,y){var r=tip.getBoundingClientRect(),L=Math.min(window.innerWidth-r.width-8,x+14),T=y-r.height-14;tip.style.left=Math.max(8,L)+"px";tip.style.top=(T<8?y+18:T)+"px"}
+function tipText(t,x,y){tip.textContent="";var p=t.split("|"),b=document.createElement("b");b.textContent=p[0];tip.appendChild(b);if(p[1]){tip.appendChild(document.createElement("br"));tip.appendChild(document.createTextNode(p[1]))}tip.classList.add("on");placeTip(x,y)}
+document.addEventListener("pointermove",function(e){if(e.target.closest&&e.target.closest("#rcaChart"))return;var el=e.target.closest&&e.target.closest("[data-tip]");if(el)tipText(el.getAttribute("data-tip"),e.clientX,e.clientY);else tip.classList.remove("on")});
+document.addEventListener("focusin",function(e){var el=e.target.closest&&e.target.closest("[data-tip]");if(el){var r=el.getBoundingClientRect();tipText(el.getAttribute("data-tip"),r.left+r.width/2,r.top)}});
+document.addEventListener("focusout",function(){tip.classList.remove("on")});
+
+/* ---------- static charts ---------- */
+function drawRCA(){
+  var W=620,H=260,pl=30,pr=118,pt=12,pb=28,max=9;
+  function x(i){return pl+i*(W-pl-pr)/9}function y(v){return pt+(1-v/max)*(H-pt-pb)}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">';
+  [0,3,6,9].forEach(function(t){s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="#DCE4E8" stroke-width="1"/><text x="'+(pl-8)+'" y="'+(y(t)+4)+'" font-size="12" text-anchor="end" fill="#56627A">'+t+'</text>'});
+  s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(1)+'" y2="'+y(1)+'" stroke="#9AA7B4" stroke-width="1"/><text x="'+(pl+4)+'" y="'+(y(1)-5)+'" font-size="11.5" fill="#56627A">RCA = 1</text>';
+  YEARS.forEach(function(yr,i){if(i%3===0||i===9)s+='<text x="'+x(i)+'" y="'+(H-8)+'" font-size="12" text-anchor="middle" fill="#56627A">'+yr+'</text>'});
+  ["Netherlands","Mexico","China","India"].forEach(function(n){
+    var col=n==="India"?"#2E6F73":"#9AA7B4",wd=n==="India"?3:2;
+    s+='<polyline fill="none" stroke="'+col+'" stroke-width="'+wd+'" stroke-linejoin="round" stroke-linecap="round" points="'+RCA[n].map(function(v,i){return x(i)+","+y(v)}).join(" ")+'"/>';
+    var lv=RCA[n][9];
+    s+='<circle cx="'+x(9)+'" cy="'+y(lv)+'" r="5" fill="'+col+'" stroke="#fff" stroke-width="2"/>';
+    s+='<text x="'+(x(9)+10)+'" y="'+(y(lv)+4)+'" font-size="13" font-weight="'+(n==="India"?700:500)+'" fill="#1B2A4A">'+n+' '+lv.toFixed(2)+'</text>';
+  });
+  s+='<line id="rcaX" x1="0" x2="0" y1="'+pt+'" y2="'+(H-pb)+'" stroke="#1B2A4A" stroke-width="1" opacity="0"/>';
+  s+='<rect id="rcaHit" x="'+pl+'" y="'+pt+'" width="'+(W-pl-pr)+'" height="'+(H-pt-pb)+'" fill="transparent"/></svg>';
+  var box=$("#rcaChart");box.innerHTML=s;
+  var svg=box.querySelector("svg"),hit=box.querySelector("#rcaHit"),xl=box.querySelector("#rcaX");
+  function show(e){
+    var r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(9,Math.round((sx-pl)/((W-pl-pr)/9))));
+    xl.setAttribute("x1",x(i));xl.setAttribute("x2",x(i));xl.setAttribute("opacity",".5");
+    tip.textContent="";var h=document.createElement("div");h.textContent=YEARS[i]+" RCA";h.style.marginBottom="4px";tip.appendChild(h);
+    ["India","Netherlands","Mexico","China"].sort(function(a,b){return RCA[b][i]-RCA[a][i]}).forEach(function(n){
+      var row=document.createElement("div");row.className="row";var k=document.createElement("i");k.style.background=n==="India"?"#9FCBCD":"#C9D3DC";
+      var b=document.createElement("b");b.textContent=RCA[n][i].toFixed(2);var t=document.createElement("span");t.textContent=n;
+      row.appendChild(k);row.appendChild(b);row.appendChild(t);tip.appendChild(row)});
+    tip.classList.add("on");placeTip(e.clientX,e.clientY);
+  }
+  hit.addEventListener("pointermove",show);hit.addEventListener("pointerleave",function(){xl.setAttribute("opacity","0");tip.classList.remove("on")});
+  var t='<table><tr><th>Year</th><th>India</th><th>Netherlands</th><th>Mexico</th><th>China</th></tr>'+YEARS.map(function(yr,i){return '<tr><td>'+yr+'</td><td><b>'+RCA.India[i].toFixed(2)+'</b></td><td>'+RCA.Netherlands[i].toFixed(2)+'</td><td>'+RCA.Mexico[i].toFixed(2)+'</td><td>'+RCA.China[i].toFixed(2)+'</td></tr>'}).join("")+'</table>';
+  $("#rcaTable").innerHTML=t;
+}
+function drawUV(){
+  $("#uvChart").innerHTML=UV.map(function(d){
+    return '<div class="r"><div class="n">'+(d.n==="India"?"<b>India</b>":esc(d.n))+'</div><div class="t"><div class="f '+d.c+'" tabindex="0" data-tip="$'+nf(d.v,0)+' per tonne|'+esc(d.n)+', 2025" style="left:0;width:'+(d.v/700*100)+'%"></div></div><div class="v">$'+nf(d.v,0)+'</div></div>';
+  }).join("");
+}
+function hbars(items,max,min){
+  min=min||0;var span=max-min,z=(-min)/span*100;
+  return items.map(function(d){
+    var neg=d.v<0,w=Math.abs(d.v)/span*100,left=neg?z-w:z;
+    return '<div class="r"><div class="n">'+d.label+'</div><div class="t">'+(min<0?'<div class="z" style="left:'+z+'%"></div>':'')+
+      '<div class="f'+(neg?" neg":"")+(d.cls?" "+d.cls:"")+'" tabindex="0" data-tip="'+esc(d.tip)+'" style="left:'+left+'%;width:'+w+'%"></div></div><div class="v'+(neg?" bad":"")+'">'+d.txt+'</div></div>';
+  }).join("");
+}
+
+/* ---------- render ---------- */
+function setRange(el){var mn=+el.min,mx=+el.max,v=+el.value;el.style.setProperty("--p",((v-mn)/(mx-mn)*100)+"%")}
+function render(){
+  var sc=scores(S),rk=ranked(sc),win=rk[0],run=rk[1],E=econ(S),chosen=win.c,M=MK[chosen];
+
+  $$("[data-k]").forEach(function(el){var v=getP(S,el.getAttribute("data-k"));if(el.type==="checkbox")el.checked=!!v;else if(document.activeElement!==el)el.value=v;if(el.type==="range")setRange(el)});
+  var wt=S.w.size+S.w.growth+S.w.price+S.w.access+S.w.route||1;
+  ["size","growth","price","access","route"].forEach(function(k){$('[data-o="w.'+k+'"]').textContent=(S.w[k]/wt*100).toFixed(0)+"%"});
+  $("#wNote").textContent="Raw weights add to "+wt+"; rescaled to 100%.";
+  var F={perWeek:function(v){return v+" MT"},weeks:function(v){return v+" weeks"},perMonth:function(v){return v+" MT"},months:function(v){return v+" months"},
+    fob:function(v){return "$"+v},"vc.proc":inr,"vc.grade":inr,"vc.pack":inr,"vc.phyto":inr,"vc.logi":inr,
+    fx:function(v){return "₹"+Number(v).toFixed(1)},fixedLakh:function(v){return "₹"+v+" lakh"},
+    "s1.drop":function(v){return v+"%"},"s2.drop":function(v){return v+"%"},"s1.add":function(v){return "+"+inr(v)},"s2.add":function(v){return "+"+inr(v)}};
+  Object.keys(F).forEach(function(k){var o=$('[data-o="'+k+'"]');if(o)o.textContent=F[k](getP(S,k))});
+  $$("[data-preset]").forEach(function(b){var p=PRESETS[b.getAttribute("data-preset")];b.setAttribute("aria-pressed",["size","growth","price","access","route"].every(function(k){return p[k]===S.w[k]})?"true":"false")});
+  $$("[data-mode]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-mode")===S.mode?"true":"false")});
+
+  /* label + mini strip */
+  var boxes=$$("[data-check]"),done=boxes.filter(function(b){return b.checked}).length,rp=done/boxes.length*100;
+  var worst=E.c1.np<=E.c2.np?{v:E.c1.np,n:"Mandi spike & freight shock"}:{v:E.c2.np,n:"Phyto hold / spoilage"};
+  $("#hdrMarket").textContent=M.the;
+  $("#lMkt").textContent=M.name;$("#lMktS").textContent="Score "+win.score.toFixed(2)+" · next "+MK[run.c].short+" "+run.score.toFixed(2);
+  $("#lVol").textContent=n0(E.vol)+" MT";$("#lVolS").textContent=nf(E.fcl,1).replace(/\.0$/,"")+" reefer containers";
+  $("#lRev").textContent="$"+n0(E.revUSD);$("#lRevS").textContent=inr(E.revINR);
+  $("#lProf").textContent=inr(E.base.np);$("#lProf").className="big"+(E.base.np<0?" bad":"");$("#lProfS").textContent=usd(E.base.np/S.fx)+" · "+pct(E.base.np/E.base.rev*100)+" net margin";
+  $("#lBe").textContent=isFinite(E.be)?n0(E.be)+" MT":"Never";$("#lBeS").textContent=isFinite(E.be)?pct(E.be/E.vol*100)+" of the Year 1 plan":"price below variable cost";
+  $("#lWorst").textContent=inr(worst.v);$("#lWorst").className=worst.v<0?"bad":"";$("#lWorstS").textContent=worst.n;
+  $("#lReady").textContent=Math.round(rp)+"%";$("#lReadyBar").style.width=rp+"%";
+  $("#mMkt").textContent=M.name;$("#mVol").textContent=n0(E.vol)+" MT";$("#mRev").textContent=usd(E.revUSD)+" · "+inr(E.revINR);
+  $("#mProf").textContent=inr(E.base.np);$("#mBe").textContent=isFinite(E.be)?n0(E.be)+" MT":"Never";$("#mWorst").textContent=inr(worst.v);$("#mReady").textContent=Math.round(rp)+"%";
+
+  /* step 1, 2 */
+  $("#s1fob").textContent="$"+S.fob+"/MT FOB";
+  $("#s2gap").textContent="India sells well below the world average, under China ($339/t). Our $"+S.fob+"/t graded onions are "+(S.fob/INDIA_UV).toFixed(1)+"× India's average and "+(S.fob>=WORLD_UV?pct((S.fob/WORLD_UV-1)*100,0)+" above":pct((1-S.fob/WORLD_UV)*100,0)+" below")+" the world average"+(Math.abs(S.fob-620)<1?", level with Mexico.":".");
+
+  /* step 3 */
+  $("#winTitle").innerHTML=esc(M.name)+' wins <span class="pill win">'+win.score.toFixed(2)+'</span>';
+  $("#scoreChart").innerHTML=hbars(rk.map(function(s,i){return {label:i===0?"<b>"+esc(MK[s.c].short)+"</b>":esc(MK[s.c].short),v:s.score,txt:s.score.toFixed(2),cls:i===0?"hi":"",
+    tip:s.score.toFixed(2)+" of 5|"+MK[s.c].name+" · Size "+s.S+", Growth "+s.G+", Price "+s.P+", Access "+s.A+", Route "+s.R}}),5);
+  var why={UK:"Largest market ($309.6m) and fast-growing (+10.4% a year), paying $0.81/kg. India pays 4.5% duty. The weak spot is the long Red Sea / Cape route.",
+    DE:"Highest import price ($1.03/kg), but a long route and 48 import rules.",MY:"Short, cheap route and zero duty, but the lowest import price of the five ($0.35/kg).",
+    VN:"Fastest growth (+13.2% a year) and 0% duty for India, but the smallest market.",LK:"India already holds 77% of a shrinking market."};
+  $("#winWhy").innerHTML="<b>"+esc(M.name)+"</b> leads <b>"+esc(MK[run.c].name)+"</b> by "+(win.score-run.score).toFixed(2)+". "+why[chosen]+((win.score-run.score)<0.1?" <span class='pill bad'>close call</span>":"");
+  var rows=Object.keys(PRESETS).map(function(k){var r=ranked(scores(S,PRESETS[k]));return {k:k,w:r[0],r:r[1]}});
+  $("#robTable").innerHTML='<tr><th>Weights</th><th>Winner</th><th>Runner-up</th><th>Gap</th></tr>'+rows.map(function(o){return '<tr'+(o.w.c===chosen?'':' class="worst"')+'><td>'+PRESET_NAMES[o.k]+'</td><td><b>'+esc(MK[o.w.c].short)+'</b> '+o.w.score.toFixed(2)+'</td><td>'+esc(MK[o.r.c].short)+' '+o.r.score.toFixed(2)+'</td><td>'+(o.w.score-o.r.score).toFixed(2)+'</td></tr>'}).join("");
+  var ws=rows.map(function(o){return o.w.c}),same=ws.every(function(c){return c===ws[0]});
+  $("#robNote").textContent=same?MK[ws[0]].name+" wins under all three weight sets; second place changes.":"The winner changes with the weights, so pick the weight set that matches our risk appetite.";
+  var heat=function(v){return '<td class="sc'+(v<=3?" lt":"")+'" style="background:var(--r'+v+')">'+v+'</td>'};
+  $("#mktTable").innerHTML='<tr><th>Market</th><th>Imports 2025</th><th>Growth</th><th>Import $/kg</th><th>India share</th><th class="c">Size</th><th class="c">Growth</th><th class="c">Price</th><th class="c">Access</th><th class="c">Route</th><th class="c">Score</th></tr>'+
+    sc.map(function(s){var m=MK[s.c];return '<tr'+(s.c===chosen?' class="win"':'')+'><td>'+esc(m.name)+(s.c===chosen?' ★':'')+'</td><td>$'+nf(m.imp,1)+'m</td><td>'+pct(m.cagr)+'</td><td>$'+m.uv.toFixed(2)+(s.c==="LK"?"*":"")+'</td><td>'+pct(m.share,m.share<1?2:1)+'</td>'+heat(s.S)+heat(s.G)+heat(s.P)+heat(s.A)+heat(s.R)+'<td class="tot">'+s.score.toFixed(2)+'</td></tr>'}).join("");
+  var opts=function(sel){var o="";for(var i=1;i<=5;i++)o+='<option'+(i===sel?" selected":"")+'>'+i+'</option>';return o};
+  var aWhy={UK:"4.5% duty −1 · no rule data",DE:"6.1% duty −1 · 33 SPS −1",MY:"0% · 21 SPS",LK:"21.8% duty −2 · 19 SPS",VN:"0% for India · 48 SPS −2"};
+  $("#arTable").innerHTML='<tr><th>Market</th><th class="c">Access</th><th class="wrap">How Access was set</th><th class="c">Route</th></tr>'+ORDER.map(function(c){
+    return '<tr><td>'+esc(MK[c].name)+'</td><td class="c"><select class="mini-sel" aria-label="Access score '+esc(MK[c].name)+'" data-k="access.'+c+'">'+opts(S.access[c])+'</select></td><td class="wrap small">'+aWhy[c]+'</td><td class="c"><select class="mini-sel" aria-label="Route score '+esc(MK[c].name)+'" data-k="route.'+c+'">'+opts(S.route[c])+'</select></td></tr>'}).join("");
+
+  /* step 4 */
+  $("#ctl-week").hidden=S.mode!=="week";$("#ctl-month").hidden=S.mode!=="month";
+  var perWk=S.mode==="week"?S.perWeek:S.perMonth/4,perMo=S.mode==="week"?S.perWeek*4:S.perMonth;
+  $("#volSum").innerHTML=(S.mode==="week"?S.perWeek+" MT × "+S.weeks+" weeks":S.perMonth+" MT × "+S.months+" months")+" = <span class='out'>"+n0(E.vol)+" MT</span> · "+nf(E.fcl,1).replace(/\.0$/,"")+" reefer containers ("+nf(perWk/28,1)+" a week)";
+  $("#b4Rev").textContent="$"+n0(E.revUSD);
+  $("#b4RevL").textContent=n0(E.vol)+" MT × $"+S.fob+" FOB = "+inr(E.revINR)+" at ₹"+Number(S.fx).toFixed(1)+"/$. Revenue per container $"+n0(28*S.fob)+".";
+  var rc=S.realMk==="auto"?chosen:S.realMk,rm=MK[rc];
+  $("#realMk").innerHTML='<button type="button" data-real="auto" aria-pressed="'+(S.realMk==="auto")+'">Chosen ('+esc(MK[chosen].short)+')</button>'+ORDER.filter(function(c){return c!==chosen}).map(function(c){return '<button type="button" data-real="'+c+'" aria-pressed="'+(S.realMk===c)+'">'+esc(MK[c].short)+'</button>'}).join("");
+  var shT=E.vol/rm.impT*100,shV=E.revUSD/(rm.imp*1e6)*100,ofInd=E.vol/rm.indT*100,head=rm.uv-S.fob/1000;
+  var verdict=shT<=0.5?'<span class="pill good">Realistic</span>':shT<=1.5?'<span class="pill bad">Stretch</span>':'<span class="pill bad">Aggressive</span>';
+  $("#tdBlock").innerHTML='<p>'+esc(rm.name)+' imported <b>'+n0(rm.impT)+' t</b> worth <b>$'+nf(rm.imp,1)+'m</b> in 2025.</p>'+
+    '<div class="huge">'+shT.toFixed(2)+'%</div><p>of its import tonnage ('+shV.toFixed(2)+'% of value) '+verdict+'</p>'+
+    '<div class="meter" aria-hidden="true"><s class="'+(shT>0.5?"hot":"")+'" style="width:'+Math.min(100,shT/3*100)+'%"></s></div><p class="small" style="margin-top:4px">Scale 0–3%. Under 0.5% of a market is a realistic Year 1 entry for a new exporter; 0.5–1.5% is a stretch.</p>'+
+    '<table class="mt"><tr><td>India shipped there in 2025</td><td>'+n0(rm.indT)+' t ($'+nf(rm.indM,2)+'m)</td></tr><tr><td>Our plan vs India\'s current flow</td><td><b>'+(ofInd>=100?nf(ofInd,0):ofInd.toFixed(1))+'%</b></td></tr><tr><td>India\'s price there</td><td>$'+rm.indUv.toFixed(2)+'/kg</td></tr><tr><td>Market import price (CIF)</td><td>$'+rm.uv.toFixed(2)+'/kg</td></tr><tr><td>Our FOB</td><td><b>$'+(S.fob/1000).toFixed(2)+'/kg</b></td></tr></table>'+
+    '<p style="margin-top:10px">'+(head>=0?"Our FOB sits $"+head.toFixed(2)+"/kg under the average import price, which has to cover sea freight, insurance and duty.":"Our FOB is $"+Math.abs(head).toFixed(2)+"/kg <b>above</b> the average import price before freight and duty: price is the risk in this market.")+'</p>';
+  $("#s4answer").innerHTML="<b>"+n0(E.vol)+" MT</b> earns <b>$"+n0(E.revUSD)+"</b> ("+inr(E.revINR)+"). That is "+(E.vol/MK[chosen].impT*100).toFixed(2)+"% of "+esc(MK[chosen].the)+"'s import tonnage.";
+
+  /* step 5 */
+  $("#ueBlock").innerHTML='<p>FOB '+inr(E.fobINR)+' − variable cost '+inr(E.vc)+' =</p><div class="huge'+(E.cm<0?" bad":"")+'">'+inr(E.cm)+'</div><p>contribution per MT, '+pct(E.cm/E.fobINR*100)+' of the price.</p>'+
+    '<div class="hb">'+[["Procurement",S.vc.proc],["Grading",S.vc.grade],["Packaging",S.vc.pack],["Phyto & CHA",S.vc.phyto],["Inland & port",S.vc.logi]].map(function(l){
+      return '<div class="r"><div class="n">'+l[0]+'</div><div class="t"><div class="f" tabindex="0" data-tip="'+inr(l[1])+' per MT|'+l[0]+' · '+pct(l[1]/E.fobINR*100)+' of FOB" style="left:0;width:'+(l[1]/Math.max(E.fobINR,E.vc)*100)+'%"></div></div><div class="v">'+nIN(l[1])+'</div></div>'}).join("")+
+    '<div class="r"><div class="n"><b>Contribution</b></div><div class="t"><div class="f hi" tabindex="0" data-tip="'+inr(E.cm)+' per MT|Left after variable costs" style="left:0;width:'+(Math.max(0,E.cm)/Math.max(E.fobINR,E.vc)*100)+'%"></div></div><div class="v'+(E.cm<0?" bad":"")+'">'+(E.cm<0?MINUS:"")+nIN(Math.abs(E.cm))+'</div></div></div>';
+  $("#beBlock").innerHTML='<h3 style="margin-top:18px;font-size:17px">Break-even</h3>'+(isFinite(E.be)?
+    '<p>'+inr(E.fixed)+' fixed ÷ '+inr(E.cm)+' per MT = <span class="out">'+n0(E.be)+' MT</span>, or '+pct(E.be/E.vol*100)+' of the plan. That is about '+nf(E.be/28,1)+' containers, reached in '+(S.mode==="week"?"week "+Math.ceil(E.be/perWk):"month "+Math.ceil(E.be/perMo))+'.</p><div class="meter"><s style="width:'+Math.min(100,E.be/E.vol*100)+'%"></s></div>':
+    '<p class="bad"><b>No break-even:</b> the FOB price does not cover variable cost.</p>');
+  $("#s5answer").innerHTML="Each MT leaves <b>"+inr(E.cm)+"</b>; the base case nets <b>"+inr(E.base.np)+"</b>. The worst case, "+worst.n.toLowerCase()+", ends at <b class='"+(worst.v<0?"bad":"")+"'>"+inr(worst.v)+"</b>.";
+  var cols=[["Base case",E.base],["Mandi spike &amp; freight shock",E.c1],["Phyto hold / spoilage",E.c2]];
+  var wi=E.c1.np<=E.c2.np?1:2;
+  function row(l,f,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td>'+cols.map(function(c,i){return '<td'+(i===wi?' class="worst"':'')+'>'+f(c[1])+'</td>'}).join("")+'</tr>'}
+  function sg(v){return '<span class="'+(v<0?"bad":"")+'">'+inr(v)+'</span>'}
+  $("#stressTable").innerHTML='<tr><th></th>'+cols.map(function(c,i){return '<th'+(i===wi?' class="worst"':'')+'>'+c[0]+'</th>'}).join("")+'</tr>'+
+    row("Tonnes shipped",function(x){return n0(x.vol)+" MT"})+row("Tonnes paid for",function(x){return n0(x.paid)+" MT"})+row("Revenue",function(x){return inr(x.rev)})+
+    row("Variable cost per MT",function(x){return inr(x.vcm)})+row("Contribution per paid MT",function(x){return sg(x.cmEff!=null?x.cmEff:x.cm)})+
+    row("Total contribution",function(x){return sg(x.contrib)})+row("Fixed costs",function(x){return inr(x.fixed)})+row("<b>Net profit</b>",function(x){return "<b>"+sg(x.np)+"</b>"},"sum");
+  var pv=[E.base.np,E.c1.np,E.c2.np].map(function(v){return v/1e5}),pmax=Math.max(10,Math.max.apply(null,pv))*1.05,pmin=Math.min(0,Math.min.apply(null,pv))*1.05;
+  $("#profitChart").innerHTML=hbars([["Base",pv[0]],["Mandi + freight",pv[1]],["Phyto hold",pv[2]]].map(function(d){return {label:d[0],v:d[1],txt:(d[1]<0?MINUS:"")+nf(Math.abs(d[1]),1)+" L",tip:inr(d[1]*1e5)+"|"+d[0]+" net profit"}}),pmax,pmin);
+  $("#stressNote").innerHTML="The phyto case "+(S.s2.carry?"charges cost on all "+n0(E.vol)+" MT shipped but collects on "+n0(E.c2.paid)+" MT.":"charges cost only on the "+n0(E.c2.paid)+" MT that are paid for.")+" "+
+    (E.c2.np<0?"One bad phyto season wipes out the year, so inspection before stuffing and rejection cover in the insurance policy are not optional.":"The business absorbs it, but most of the year's profit is gone.");
+
+  /* step 6 */
+  var mc=S.macMk==="auto"?chosen:S.macMk,m=MK[mc];
+  $("#mkBtns").innerHTML=ORDER.map(function(c){var x=MK[c];return '<button type="button" data-mac="'+c+'" aria-pressed="'+(c===mc)+'">'+esc(x.name)+(c===chosen?" ★":"")+'<small>India pays '+esc(x.ind.rate)+' · '+(x.ntm?x.ntm.total+" NTMs":"no NTM data")+'</small></button>'}).join("");
+  var tr='<tr><th>Exporter</th><th>Rate</th><th class="wrap">Regime</th></tr><tr><td>Any (MFN)</td><td>'+esc(m.mfn)+'</td><td class="wrap">MFN applied</td></tr><tr class="win"><td>India</td><td>'+esc(m.ind.rate)+'</td><td class="wrap">'+esc(m.ind.regime)+'</td></tr>'+
+    (m.rivals?m.rivals.map(function(r){return '<tr><td>'+esc(r.n)+'</td><td>'+esc(r.rate)+'</td><td class="wrap">'+esc(r.regime)+'</td></tr>'}).join(""):"");
+  var chN={A:"SPS",B:"TBT",C:"Pre-shipment",E:"Licensing",H:"Competition"};
+  var ntmHtml=m.ntm?'<div class="huge">'+m.ntm.total+'</div><p>product-specific measures'+(m.ntm.all?" (+"+m.ntm.all+" on all goods)":"")+', UNCTAD data year '+m.ntm.year+'.</p><div class="hb">'+
+      Object.keys(m.ntm.ch).map(function(k){return '<div class="r"><div class="n">'+k+' · '+chN[k]+'</div><div class="t"><div class="f'+(k==="A"?" hi":"")+'" tabindex="0" data-tip="'+m.ntm.ch[k]+' measures|Chapter '+k+' · '+chN[k]+'" style="left:0;width:'+(m.ntm.ch[k]/48*100)+'%"></div></div><div class="v">'+m.ntm.ch[k]+'</div></div>'}).join("")+'</div>':
+    '<div class="huge bad">No data</div><p>MacMap returns "No data available" for UK import rules on this line, for India, China and the Netherlands alike. No count is shown and no Access point is taken off unless you switch on the caution toggle in Step 3.</p>';
+  $("#accessBlock").innerHTML='<div class="cols">'+
+    '<div class="box"><h3>Tariffs</h3><p class="small">National line '+esc(m.ntl)+'</p><div class="scroll"><table>'+tr+'</table></div><p style="margin-top:10px">'+esc(m.tnote)+'</p>'+
+      '<h3 style="margin-top:16px;font-size:17px">Trade remedies</h3><p><span class="pill good">None</span> MacMap lists no anti-dumping, countervailing or safeguard measure, and no import ban, for '+esc(m.name)+' on this product.</p></div>'+
+    '<div class="box"><h3>Route: 40 ft reefer FCL</h3><div class="route">'+m.legs.map(function(l){return '<div'+(l[2]?' class="mid"':'')+'><b>'+esc(l[0])+'</b><span class="small">'+esc(l[1])+'</span></div>'}).join("")+'</div></div>'+
+    '</div><div class="cols mt"><div class="box"><h3>Import rules (NTMs)</h3>'+ntmHtml+'</div>'+
+    '<div class="box"><h3>Three rules that matter most</h3>'+(m.ntm?'':'<p class="small">MacMap has no UK rule list, so these are the compliance steps we prepare for, not MacMap counts.</p>')+
+      '<ol class="ntm">'+m.top3.map(function(t){return '<li><b><span class="pill '+(t.k==="SPS"?"good":"bad")+'">'+esc(t.k)+'</span>'+esc(t.t)+'</b><span class="small">'+esc(t.d)+'</span></li>'}).join("")+'</ol></div></div>';
+  var backup=chosen==="MY"?"UK":"MY";
+  $("#risks").innerHTML=[
+    ["Red Sea disruption","Pre-book Cape routing as the fallback (about 12–13 extra days). Use controlled-atmosphere reefers and ship only fully cured stock."],
+    ["Phyto hold or spoilage claim","Inspect and residue-test every lot before stuffing; insurance with rejection cover. The stress test in Step 5 shows why."],
+    ["Mandi price spikes","Buy in the Rabi harvest window and hold in ventilated storage; forward contracts with farmer producer organisations."],
+    ["FX swings","Hedge Year 1 USD receipts; the inland cost line already carries an FX buffer."],
+    ["Backup market: "+MK[backup].name,backup==="MY"?"0% duty, a 6–10 day lane, and India already supplies 43.7%. Lower price ($0.35/kg imports), so it is a diversion outlet, not a premium market.":"The largest premium market on the list; switch if Asian prices collapse."],
+    ["Backup route","If Suez closes, ship via the Cape; if both strain, divert cargo to the backup market while it is still fresh."]
+  ].map(function(r){return '<li><b>'+esc(r[0])+'</b><span class="small">'+esc(r[1])+'</span></li>'}).join("");
+  $("#readyTxt").textContent=Math.round(rp)+"% ("+done+" of "+boxes.length+")";$("#readyBar").style.width=rp+"%";
+}
+
+/* ---------- events ---------- */
+var label=$("#label"),popT;
+function pop(){label.classList.add("pop");clearTimeout(popT);popT=setTimeout(function(){label.classList.remove("pop")},220)}
+function onInput(e){
+  var el=e.target;
+  if(el.hasAttribute&&el.hasAttribute("data-check")){render();pop();return}
+  var k=el.getAttribute&&el.getAttribute("data-k");if(!k)return;
+  setP(S,k,el.type==="checkbox"?el.checked:Number(el.value));render();pop();
+}
+document.addEventListener("input",onInput);document.addEventListener("change",onInput);
+function showTab(t){
+  var ok=["product","edge","markets","volume","money","access"].indexOf(t)>=0?t:"product";
+  $$(".tabs a").forEach(function(a){if(a.getAttribute("data-t")===ok)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $$(".panel").forEach(function(p){p.classList.toggle("on",p.id==="p-"+ok)});
+}
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest(".tabs a");
+  if(a){e.preventDefault();showTab(a.getAttribute("data-t"));if(history.replaceState)history.replaceState(null,"","#"+a.getAttribute("data-t"));return}
+  var b=e.target.closest&&e.target.closest("button");if(!b)return;
+  if(b.hasAttribute("data-preset")){S.w=JSON.parse(JSON.stringify(PRESETS[b.getAttribute("data-preset")]))}
+  else if(b.hasAttribute("data-mode")){var md=b.getAttribute("data-mode");if(md===S.mode)return;
+    if(md==="month"){S.perMonth=Math.max(28,Math.min(336,S.perWeek*4));S.months=Math.max(5,Math.min(12,Math.round(S.weeks/4)))}
+    else{S.perWeek=Math.max(7,Math.min(84,Math.round(S.perMonth/4)));S.weeks=Math.max(20,Math.min(52,S.months*4))}
+    S.mode=md}
+  else if(b.hasAttribute("data-real")){S.realMk=b.getAttribute("data-real")}
+  else if(b.hasAttribute("data-mac")){S.macMk=b.getAttribute("data-mac")}
+  else if(b.hasAttribute("data-reset")){S=JSON.parse(JSON.stringify(BASE));$$("[data-k]").forEach(function(el){el.blur()})}
+  else if(b.id==="clearCheck"){$$("[data-check]").forEach(function(x){x.checked=false})}
+  else return;
+  render();pop();
+});
+if("IntersectionObserver" in window){new IntersectionObserver(function(en){$("#mini").classList.toggle("on",!en[0].isIntersecting)},{threshold:0}).observe(label)}
+showTab((location.hash||"#product").slice(1));
+drawRCA();drawUV();render();
+})();
+</script>
+</body>
+</html>
